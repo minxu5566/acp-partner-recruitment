@@ -921,7 +921,7 @@
   <div class="cta-section" id="contact">
     <div class="cta-title">加入供应链拍档</div>
     <div class="cta-desc">提交申请，开启合作之旅</div>
-    <a href="https://survey.alibaba-inc.com/apps/zhiliao/1a905c9613614b7fa94e966a1488f74d" class="cta-btn" target="_blank">立即报名</a>
+    <a href="#reg-form" class="cta-btn">立即报名</a>
     <div class="cta-note">名额有限 · 先到先得 · 共建外贸新生态</div>
   </div>
 
@@ -929,13 +929,31 @@
   <div class="reg-section" id="reg-form">
     <div class="reg-form-wrapper">
       <div class="reg-form-title">在线报名</div>
-      <div class="reg-form-subtitle">点击以下按钮填写报名信息，我们将在1个工作日内与您联系</div>
-      <div style="text-align:center;margin-top:24px;">
-        <a href="https://survey.alibaba-inc.com/apps/zhiliao/1a905c9613614b7fa94e966a1488f74d" target="_blank" class="reg-submit-btn" style="display:inline-block;text-decoration:none;text-align:center;">立即填写报名表</a>
-      </div>
-      <div style="text-align:center;margin-top:16px;font-size:12px;color:#999;">
-        或扫描二维码直接报名<br>
-        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://survey.alibaba-inc.com/apps/zhiliao/1a905c9613614b7fa94e966a1488f74d" alt="扫码报名" style="width:120px;height:120px;margin-top:8px;border-radius:8px;">
+      <div class="reg-form-subtitle">填写以下信息，我们将在1个工作日内与您联系</div>
+      <form id="regForm" action="https://formsubmit.co/ajax/yuen.xm@alibaba-inc.com" method="POST">
+        <input type="hidden" name="_subject" value="供应链拍档在线报名">
+        <input type="hidden" name="_captcha" value="false">
+        <div class="reg-field">
+          <label class="reg-label">姓名<span class="required">*</span></label>
+          <input type="text" name="姓名" class="reg-input" placeholder="请输入您的姓名" required>
+          <div class="reg-error-msg">请输入姓名</div>
+        </div>
+        <div class="reg-field">
+          <label class="reg-label">联系方式（手机/微信）<span class="required">*</span></label>
+          <input type="text" name="联系方式" class="reg-input" placeholder="请输入手机号或微信号" required>
+          <div class="reg-error-msg">请输入有效的联系方式</div>
+        </div>
+        <div class="reg-field">
+          <label class="reg-label">公司名称<span class="required">*</span></label>
+          <input type="text" name="公司名称" class="reg-input" placeholder="请输入公司全称" required>
+          <div class="reg-error-msg">请输入公司名称</div>
+        </div>
+        <button type="submit" class="reg-submit-btn" id="submitBtn">提交报名</button>
+      </form>
+      <div class="reg-success" id="successMsg">
+        <div class="reg-success-icon">✅</div>
+        <div class="reg-success-title">报名成功！</div>
+        <div class="reg-success-desc">感谢您的关注，我们将在1个工作日内与您联系。<br>如有疑问，请扫描底部二维码添加企业微信。</div>
       </div>
     </div>
   </div>
@@ -943,7 +961,7 @@
   <!-- FOOTER -->
   <div class="footer">
     <div style="margin-bottom:16px;">
-      <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://survey.alibaba-inc.com/apps/zhiliao/1a905c9613614b7fa94e966a1488f74d" alt="扫码报名" style="width:120px;height:120px;border-radius:8px;background:#fff;padding:8px;">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://minxu5566.github.io/alibaba-partner-recruitment/" alt="扫码报名" style="width:120px;height:120px;border-radius:8px;background:#fff;padding:8px;">
       <p style="font-size:12px;color:rgba(255,255,255,0.5);margin-top:8px;">扫码立即报名</p>
     </div>
     <p>Alibaba.com 供应链拍档 · 您身边的外贸履约服务专家</p>
@@ -952,5 +970,46 @@
 
 </div>
 
+<script>
+document.getElementById('regForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  var form = this;
+  var btn = document.getElementById('submitBtn');
+  var successMsg = document.getElementById('successMsg');
+
+  var name = form.querySelector('[name="姓名"]').value.trim();
+  var contact = form.querySelector('[name="联系方式"]').value.trim();
+  var company = form.querySelector('[name="公司名称"]').value.trim();
+
+  if (!name || !contact || !company) {
+    alert('请填写所有必填项');
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = '提交中...';
+
+  try {
+    var response = await fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    });
+
+    if (response.ok) {
+      form.style.display = 'none';
+      successMsg.style.display = 'block';
+    } else {
+      alert('提交失败，请稍后重试');
+      btn.disabled = false;
+      btn.textContent = '提交报名';
+    }
+  } catch (err) {
+    alert('网络错误，请稍后重试');
+    btn.disabled = false;
+    btn.textContent = '提交报名';
+  }
+});
+</script>
 </body>
 </html>
