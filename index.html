@@ -939,9 +939,9 @@
           <div class="reg-error-msg">请输入姓名</div>
         </div>
         <div class="reg-field">
-          <label class="reg-label">联系方式（手机/微信）<span class="required">*</span></label>
-          <input type="text" name="联系方式" class="reg-input" placeholder="请输入手机号或微信号" required>
-          <div class="reg-error-msg">请输入有效的联系方式</div>
+          <label class="reg-label">手机号<span class="required">*</span></label>
+          <input type="tel" name="手机号" class="reg-input" placeholder="请输入您的手机号" required>
+          <div class="reg-error-msg">请输入有效的手机号</div>
         </div>
         <div class="reg-field">
           <label class="reg-label">公司名称<span class="required">*</span></label>
@@ -978,7 +978,7 @@ document.getElementById('regForm').addEventListener('submit', async function(e) 
   var successMsg = document.getElementById('successMsg');
 
   var name = form.querySelector('[name="姓名"]').value.trim();
-  var contact = form.querySelector('[name="联系方式"]').value.trim();
+  var contact = form.querySelector('[name="手机号"]').value.trim();
   var company = form.querySelector('[name="公司名称"]').value.trim();
 
   if (!name || !contact || !company) {
