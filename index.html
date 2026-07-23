@@ -635,6 +635,119 @@
     font-size: 11px;
     color: rgba(255,255,255,0.35);
   }
+
+  /* ===== REGISTRATION FORM ===== */
+  .reg-section {
+    background: linear-gradient(160deg, #F0F7FF 0%, #E8F4FD 50%, #FFFFFF 100%);
+    padding: 48px 28px;
+  }
+  .reg-form-wrapper {
+    background: #fff;
+    border-radius: 16px;
+    padding: 32px 24px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+    border: 1px solid rgba(0,0,0,0.04);
+  }
+  .reg-form-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a1a1a;
+    text-align: center;
+    margin-bottom: 6px;
+  }
+  .reg-form-subtitle {
+    font-size: 13px;
+    color: #888;
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  .reg-field {
+    margin-bottom: 18px;
+  }
+  .reg-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #444;
+    margin-bottom: 6px;
+  }
+  .reg-label .required {
+    color: #e53935;
+    margin-left: 2px;
+  }
+  .reg-input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 15px;
+    font-family: inherit;
+    color: #333;
+    background: #FAFBFC;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+  .reg-input:focus {
+    border-color: #1E88E5;
+    box-shadow: 0 0 0 3px rgba(30,136,229,0.1);
+    background: #fff;
+  }
+  .reg-input::placeholder {
+    color: #bbb;
+  }
+  .reg-submit-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #1E88E5, #1565C0);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .reg-submit-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(30,136,229,0.3);
+  }
+  .reg-submit-btn:active {
+    transform: translateY(0);
+  }
+  .reg-submit-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+  .reg-success {
+    display: none;
+    text-align: center;
+    padding: 32px 16px;
+  }
+  .reg-success-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+  }
+  .reg-success-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #2E7D32;
+    margin-bottom: 8px;
+  }
+  .reg-success-desc {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+  }
+  .reg-error-msg {
+    color: #e53935;
+    font-size: 12px;
+    margin-top: 4px;
+    display: none;
+  }
 </style>
 </head>
 <body>
@@ -812,6 +925,37 @@
     <div class="cta-note">名额有限 · 先到先得 · 共建外贸新生态</div>
   </div>
 
+  <!-- REGISTRATION FORM -->
+  <div class="reg-section" id="reg-form">
+    <div class="reg-form-wrapper">
+      <div class="reg-form-title">在线报名</div>
+      <div class="reg-form-subtitle">填写以下信息，我们将在1个工作日内与您联系</div>
+      <form id="regForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <div class="reg-field">
+          <label class="reg-label">姓名<span class="required">*</span></label>
+          <input type="text" name="姓名" class="reg-input" placeholder="请输入您的姓名" required>
+          <div class="reg-error-msg">请输入姓名</div>
+        </div>
+        <div class="reg-field">
+          <label class="reg-label">联系方式（手机/微信）<span class="required">*</span></label>
+          <input type="text" name="联系方式" class="reg-input" placeholder="请输入手机号或微信号" required>
+          <div class="reg-error-msg">请输入有效的联系方式</div>
+        </div>
+        <div class="reg-field">
+          <label class="reg-label">公司名称<span class="required">*</span></label>
+          <input type="text" name="公司名称" class="reg-input" placeholder="请输入公司全称" required>
+          <div class="reg-error-msg">请输入公司名称</div>
+        </div>
+        <button type="submit" class="reg-submit-btn" id="submitBtn">提交报名</button>
+      </form>
+      <div class="reg-success" id="successMsg">
+        <div class="reg-success-icon">✅</div>
+        <div class="reg-success-title">报名成功！</div>
+        <div class="reg-success-desc">感谢您的关注，我们将在1个工作日内与您联系。<br>如有疑问，请扫描底部二维码添加企业微信。</div>
+      </div>
+    </div>
+  </div>
+
   <!-- FOOTER -->
   <div class="footer">
     <div style="margin-bottom:16px;">
@@ -823,5 +967,48 @@
   </div>
 
 </div>
+
+<script>
+document.getElementById('regForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  var form = this;
+  var btn = document.getElementById('submitBtn');
+  var successMsg = document.getElementById('successMsg');
+
+  // Basic validation
+  var name = form.querySelector('[name="姓名"]').value.trim();
+  var contact = form.querySelector('[name="联系方式"]').value.trim();
+  var company = form.querySelector('[name="公司名称"]').value.trim();
+
+  if (!name || !contact || !company) {
+    alert('请填写所有必填项');
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = '提交中...';
+
+  try {
+    var response = await fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    });
+
+    if (response.ok) {
+      form.style.display = 'none';
+      successMsg.style.display = 'block';
+    } else {
+      alert('提交失败，请稍后重试或直接扫描底部二维码报名');
+      btn.disabled = false;
+      btn.textContent = '提交报名';
+    }
+  } catch (err) {
+    alert('网络错误，请稍后重试');
+    btn.disabled = false;
+    btn.textContent = '提交报名';
+  }
+});
+</script>
 </body>
 </html>
