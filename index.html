@@ -764,7 +764,7 @@
       平台赋能 · 佣金激励 · 成长体系，共建外贸新生态
     </div>
     <div class="hero-line"></div>
-    <a href="https://survey.alibaba.com/apps/zhiliao/NUum2fv2S" class="hero-cta">立即申请成为拍档</a>
+    <a href="https://survey.alibaba.com/apps/zhiliao/fw6wraIS-" class="hero-cta">立即申请成为拍档</a>
   </div>
 
   <div class="divider"></div>
@@ -948,6 +948,11 @@
           <input type="text" name="公司名称" class="reg-input" placeholder="请输入公司全称" required>
           <div class="reg-error-msg">请输入公司名称</div>
         </div>
+        <div class="reg-field">
+          <label class="reg-label">城市<span class="required">*</span></label>
+          <input type="text" name="城市" class="reg-input" placeholder="请输入您所在的城市" required>
+          <div class="reg-error-msg">请输入城市</div>
+        </div>
         <button type="submit" class="reg-submit-btn" id="submitBtn">提交报名</button>
       </form>
       <div class="reg-success" id="successMsg">
@@ -961,7 +966,7 @@
   <!-- FOOTER -->
   <div class="footer">
     <div style="margin-bottom:16px;">
-      <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://minxu5566.github.io/alibaba-partner-recruitment/" alt="扫码报名" style="width:120px;height:120px;border-radius:8px;background:#fff;padding:8px;">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://paidang.github.io/alibaba-partner-recruitment/" alt="扫码报名" style="width:120px;height:120px;border-radius:8px;background:#fff;padding:8px;">
       <p style="font-size:12px;color:rgba(255,255,255,0.5);margin-top:8px;">扫码立即报名</p>
     </div>
     <p>Alibaba.com 供应链拍档 · 您身边的外贸履约服务专家</p>
@@ -980,8 +985,9 @@ document.getElementById('regForm').addEventListener('submit', async function(e) 
   var name = form.querySelector('[name="姓名"]').value.trim();
   var contact = form.querySelector('[name="手机号"]').value.trim();
   var company = form.querySelector('[name="公司名称"]').value.trim();
+  var city = form.querySelector('[name="城市"]').value.trim();
 
-  if (!name || !contact || !company) {
+  if (!name || !contact || !company || !city) {
     alert('请填写所有必填项');
     return;
   }
